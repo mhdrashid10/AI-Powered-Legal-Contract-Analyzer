@@ -19,62 +19,12 @@ st.set_page_config(page_title="AI Legal Contract Analyzer", layout="wide")
 st.title("📜 Contract-Sense")
 st.markdown("Upload one or more contract PDFs → Get instant summary, clause analysis, and entity extraction.")
 
-# ========================
-# Privacy Warning
-# ========================
-
-if "privacy_warning_shown" not in st.session_state:
-    st.warning("""
-    🔒 **Privacy Notice**  
-    Your contract text will be sent to the LLM provider (Groq) using **your own API key**.  
-    Nothing is stored on the server. For maximum privacy, use your personal key.  
-    Do NOT upload highly confidential documents unless you trust the provider.
-    """)
-    st.session_state.privacy_warning_shown = True
-# ========================
-# Sidebar: API Key + File Upload
-# ========================
-
-
-st.header("🔑 Your Groq API Key")
-# Check if user has already entered a valid key this session
-if "api_key_entered" not in st.session_state:
-    st.session_state.api_key_entered = False
-    st.session_state.api_key = ""
-
-# If key not entered yet → show input field
-if not st.session_state.api_key_entered:
-    api_key = st.text_input(
-        "Enter your Groq API Key",
-        type="password",
-        placeholder="gsk_...",
-        help="Get free at: https://console.groq.com/keys"
-    )
-
-    if api_key and api_key.startswith("gsk_"):  # Basic validation
-        st.session_state.api_key = api_key
-        st.session_state.api_key_entered = True
-        st.success("✅ API key saved! (securely in your browser session)")
-        st.rerun()  # Refresh to hide the input
-    elif api_key:
-        st.error("Invalid key format. Should start with 'gsk_'")
-
-else:
-    # Key already entered → show confirmation instead of input
-    st.success("✅ Connected with your Groq API key")
-    st.caption("Your key is securely stored only in this session.")
-    
-    # Optional: Add a "Change Key" button
-    if st.button("Change API Key"):
-        st.session_state.api_key_entered = False
-        st.session_state.api_key = ""
-        st.rerun()
-
-# Use the stored key from now on
-api_key = st.session_state.get("api_key", "")
+# Groq API Key (Your private API key)
+api_key = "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"
 
 if not api_key:
-    st.stop()  # Stop app until key is provided
+    st.error("API configuration missing.")
+    st.stop()
 
 st.header("📄 Upload Contract PDFs")
 uploaded_files = st.file_uploader(
